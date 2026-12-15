@@ -10,3 +10,6 @@ lab4/data/*.json
 lab5/.env
 lab5/.typebot/
 
+
+# Notion API secrets
+lab7/notion_api/.env
