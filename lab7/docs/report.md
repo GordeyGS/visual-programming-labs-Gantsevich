@@ -3,7 +3,7 @@
 **Студент:** Гордей Ганцевич (Gantsevich)  
 **Группа:** СДП-ИИ-241  
 **Главная страница:** `lab7-gantsevich-notion` — заголовок **Gantsevich's Workspace**  
-**Опубликованная страница:** <!-- TODO: вставить ссылку Share → Publish → Publish to web --> `https://<...>.notion.site/lab7-gantsevich-notion-...`
+**Опубликованная страница:** https://necessary-sprite-88a.notion.site/lab7-gantsevich-notion-4373c539562d80719ef4efef1411a15e
 
 ## 1. Предметная область
 
@@ -68,7 +68,7 @@ lab7-gantsevich-games 1 ──< N lab7-gantsevich-sessions >── N lab7-gantse
 
 | Свойство | Тип | Пример / настройка |
 |---|---|---|
-| Имя | Title | Алина Данилик |
+| Имя | Title | Вера Сосновская |
 | Курс | Number | 2 |
 | Факультет | Select | ФМиИТ, Физтех, Юрфак, Филфак, Истфак |
 | Дата вступления | Date | 2025-09-15 |
@@ -130,8 +130,8 @@ lab7-gantsevich-games 1 ──< N lab7-gantsevich-sessions >── N lab7-gantse
 ### 3.4 Кнопка (Button)
 
 Свойство-кнопка **«Вернуть игру»** в базе `rentals`:
-- *Edit property* → `Возвращено` = ✅ (Checked);
-- *Edit property* → `Выдано` не трогаем, а `Статус возврата` пересчитывается сам и становится «✅ Возвращена».
+- действие *Edit → This page*: `Возвращено` = ✅ (Checked);
+- `Статус возврата` пересчитывается сам и становится «✅ Возвращена» (проверено на записи R-010).
 
 ![Кнопка](../screenshots/05-button.png)
 
@@ -190,7 +190,9 @@ if(prop("Возвращено"), "✅ Возвращена",
    - `POST /v1/databases` — создание 4 баз со свойствами и формулами;
    - `PATCH /v1/databases/{id}` — двусторонние Relation, переименование обратных свойств, Rollup;
    - `POST /v1/pages` — 45 записей;
-   - `POST /v1/databases/{id}/query` (режим `--read`) — чтение игр, которые ещё не возвращены, с фильтром и сортировкой.
+   - `POST /v1/databases/{id}/query` (режим `--read`) — чтение игр, которые ещё не возвращены, с фильтром и сортировкой;
+   - `export_markdown.py` — `GET /v1/databases/{id}` + `query` для выгрузки всех баз в Markdown.
+4. Имена участников клуба вымышленные.
 
 ```bash
 export NOTION_TOKEN="ntn_..."
@@ -203,9 +205,9 @@ python3 lab7/notion_api/build_workspace.py --read   # чтение
 
 ## 5. Экспорт и публикация
 
-- Опубликованная страница: см. ссылку в начале отчёта (*Share → Publish → Publish to web*).
+- Опубликованная страница (*Share → Publish → Publish*): https://necessary-sprite-88a.notion.site/lab7-gantsevich-notion-4373c539562d80719ef4efef1411a15e
 - `exports/lab7-gantsevich-*.csv` — данные четырёх баз в CSV.
-- `exports/lab7-gantsevich.md` — экспорт главной страницы в Markdown (*••• → Export → Markdown & CSV*).
+- `exports/lab7-gantsevich.md` — Markdown-экспорт всех четырёх баз со значениями формул и Rollup, выгружен через Notion API скриптом `notion_api/export_markdown.py`.
 
 ## 6. Ключевые AI-промпты
 
